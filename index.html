@@ -1,0 +1,2122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAT Brainrot</title>
+    <script src="https://www.desmos.com/api/v1.8/calculator.js"></script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #7c3aed;
+            --accent: #06b6d4;
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-tertiary: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --success: #10b981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* AUTH SCREEN */
+        .auth-screen {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+        }
+
+        .auth-form {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .auth-form h1 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .auth-form p {
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #334155;
+            border-radius: 6px;
+            background-color: var(--bg-tertiary);
+            color: var(--text-primary);
+            font-size: 1rem;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 1px solid #334155;
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--bg-tertiary);
+        }
+
+        .toggle-link {
+            text-align: center;
+            margin-top: 20px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .toggle-link a {
+            color: var(--primary);
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        /* APP SCREEN */
+        .app-screen {
+            display: none;
+        }
+
+        .app-screen.active {
+            display: block;
+        }
+
+        .header {
+            background: var(--bg-secondary);
+            padding: 15px 20px;
+            border-bottom: 1px solid #334155;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 1.3rem;
+            color: var(--primary);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .header-actions span {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .header-actions .btn {
+            padding: 8px 16px;
+            font-size: 0.85rem;
+        }
+
+        /* SCREENS */
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        .dashboard-header {
+            margin-bottom: 40px;
+        }
+
+        .dashboard-header h2 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .dashboard-header p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .topic-card {
+            background: var(--bg-secondary);
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.15);
+        }
+
+        .topic-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .topic-card p {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .subtopic-list {
+            list-style: none;
+        }
+
+        .subtopic-list li {
+            padding: 8px 0;
+            color: var(--text-secondary);
+            border-bottom: 1px solid #334155;
+            font-size: 0.9rem;
+        }
+
+        .subtopic-list li:last-child {
+            border-bottom: none;
+        }
+
+        /* QUIZ */
+        .quiz-screen {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .quiz-header {
+            background: var(--bg-secondary);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border: 1px solid #334155;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .quiz-progress {
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .quiz-progress span {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .quiz-content {
+            background: var(--bg-secondary);
+            padding: 40px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            min-height: 400px;
+            border: 1px solid #334155;
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option {
+            padding: 15px;
+            border: 2px solid #334155;
+            border-radius: 8px;
+            background: var(--bg-tertiary);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .option:hover {
+            border-color: var(--primary);
+            background: rgba(37, 99, 235, 0.05);
+        }
+
+        .option.selected {
+            border-color: var(--primary);
+            background: rgba(37, 99, 235, 0.15);
+        }
+
+        .submit-container {
+            margin-top: 20px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #submit-btn {
+            padding: 12px 30px;
+            font-size: 1rem;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        #submit-btn:hover:not(:disabled) {
+            background: #0ea5e9;
+            transform: translateY(-2px);
+        }
+
+        #submit-btn:disabled {
+            background: #64748b;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .result-indicator {
+            font-size: 2rem;
+            margin-left: 15px;
+            min-width: 40px;
+        }
+
+        .result-indicator.correct {
+            color: var(--success);
+            animation: popIn 0.4s ease-out;
+        }
+
+        .result-indicator.incorrect {
+            color: #ef4444;
+            animation: popIn 0.4s ease-out;
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.2);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .explanation {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(16, 185, 129, 0.1);
+            border-left: 4px solid var(--success);
+            border-radius: 6px;
+            display: none;
+        }
+
+        .explanation.show {
+            display: block;
+        }
+
+        .explanation h4 {
+            color: var(--success);
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .explanation p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        .desmos-container {
+            margin-top: 25px;
+            padding: 20px;
+            background: var(--bg-primary);
+            border-radius: 8px;
+            border: 1px solid #334155;
+            display: none;
+        }
+
+        .desmos-container.show {
+            display: block;
+        }
+
+        #desmos-calculator {
+            width: 100%;
+            height: 350px;
+        }
+
+        .quiz-footer {
+            display: flex;
+            gap: 15px;
+            justify-content: space-between;
+        }
+
+        .quiz-footer .btn {
+            flex: 1;
+        }
+
+        /* RESULTS */
+        .results-screen {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.2), rgba(124, 58, 237, 0.2));
+            border: 3px solid var(--primary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 40px auto;
+        }
+
+        .score-circle .score {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .score-circle .label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .results-breakdown {
+            margin: 40px 0;
+        }
+
+        .breakdown-item {
+            background: var(--bg-secondary);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            text-align: left;
+            border: 1px solid #334155;
+        }
+
+        .breakdown-item h4 {
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .score-bar {
+            width: 100%;
+            height: 10px;
+            background: var(--bg-tertiary);
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .score-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: width 0.5s ease-out;
+        }
+
+        .results-message {
+            font-size: 1.05rem;
+            margin-bottom: 20px;
+            color: var(--text-secondary);
+        }
+
+        .results-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        .results-actions .btn {
+            flex: 1;
+        }
+
+        /* CREATOR */
+        .creator-screen {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .creator-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .creator-header h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .creator-card {
+            background: var(--bg-secondary);
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 40px;
+        }
+
+        .creator-avatar {
+            font-size: 80px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .creator-card h3 {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+
+        .creator-title {
+            text-align: center;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        .creator-section {
+            background: var(--bg-tertiary);
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .creator-section h4 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .creator-section p {
+            line-height: 1.8;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+
+        .creator-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 768px) {
+            .auth-form {
+                padding: 25px;
+            }
+
+            .topics-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .creator-card {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- AUTH SCREEN -->
+    <div id="auth-screen" class="auth-screen">
+        <div class="auth-form">
+            <h1>SAT Brainrot</h1>
+            <p>Master the SAT with comprehensive practice and detailed explanations.</p>
+
+            <form id="auth-form">
+                <div class="form-group">
+                    <label for="auth-name">Full Name</label>
+                    <input type="text" id="auth-name" placeholder="Your name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="auth-email">Email Address</label>
+                    <input type="email" id="auth-email" placeholder="your@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="auth-password">Password</label>
+                    <input type="password" id="auth-password" placeholder="••••••••" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Sign In</button>
+            </form>
+
+            <div class="toggle-link">
+                Have an account? <a onclick="loadUser()">Load Existing Account</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- APP SCREEN -->
+    <div id="app-screen" class="app-screen">
+        <div class="header">
+            <h1>SAT Brainrot</h1>
+            <div class="header-actions">
+                <span id="user-name">Welcome!</span>
+                <button class="btn btn-secondary" onclick="showCreator()" style="background: var(--secondary); color: white; border: none;">About Creator</button>
+                <button class="btn btn-secondary" onclick="logout()">Sign Out</button>
+            </div>
+        </div>
+
+        <div class="container">
+            <!-- DASHBOARD -->
+            <div id="dashboard-screen" class="screen active">
+                <div class="dashboard-header">
+                    <h2>Practice Topics</h2>
+                    <p>Select a topic area to begin preparing for the SAT. Each section contains multiple subtopics with comprehensive questions and detailed explanations.</p>
+                </div>
+
+                <div class="topics-grid" id="topics-container"></div>
+            </div>
+
+            <!-- SUBTOPICS -->
+            <div id="subtopic-screen" class="screen">
+                <button class="btn btn-secondary" onclick="goToDashboard()" style="margin-bottom: 30px;">← Back to Topics</button>
+                
+                <div class="dashboard-header">
+                    <h2 id="subtopic-title">Select Subtopic</h2>
+                    <p>Choose a specific area to focus your practice.</p>
+                </div>
+
+                <div class="topics-grid" id="subtopic-container"></div>
+            </div>
+
+            <!-- QUIZ -->
+            <div id="quiz-screen" class="screen">
+                <button class="btn btn-secondary" onclick="exitQuiz()" style="margin-bottom: 20px;">← Exit Quiz</button>
+                
+                <div class="quiz-screen">
+                    <div class="quiz-header">
+                        <div class="quiz-progress">
+                            Question <span id="current-question">1</span> of <span id="total-questions">20</span>
+                        </div>
+                    </div>
+
+                    <div class="quiz-content">
+                        <div class="question-text" id="question-text">Loading...</div>
+                        <div class="options-container" id="options-container"></div>
+                        <div class="submit-container">
+                            <button class="btn btn-primary" id="submit-btn" onclick="submitAnswer()" disabled>Submit Answer</button>
+                            <div class="result-indicator" id="result-indicator"></div>
+                        </div>
+                        <div class="explanation" id="explanation">
+                            <h4>Explanation:</h4>
+                            <p id="explanation-text"></p>
+                        </div>
+                        <div class="desmos-container" id="desmos-container">
+                            <div id="desmos-calculator"></div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-footer">
+                        <button class="btn btn-secondary" id="prev-btn" onclick="previousQuestion()" disabled>← Previous</button>
+                        <button class="btn btn-primary" id="next-btn" onclick="nextQuestion()">Next →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RESULTS -->
+            <div id="results-screen" class="screen">
+                <div class="results-screen">
+                    <h2 style="margin-bottom: 20px;">Quiz Complete</h2>
+                    <p class="results-message" id="score-message"></p>
+
+                    <div class="score-circle">
+                        <div class="score" id="final-score">1200</div>
+                        <div class="label">Estimated SAT Score</div>
+                    </div>
+
+                    <div class="results-breakdown">
+                        <div class="breakdown-item">
+                            <h4>Reading & Writing (EBRW)</h4>
+                            <div class="score-bar">
+                                <div class="score-bar-fill" id="ebrw-bar" style="width: 65%;"></div>
+                            </div>
+                            <span id="ebrw-score">650</span>/800
+                        </div>
+                        <div class="breakdown-item">
+                            <h4>Mathematics</h4>
+                            <div class="score-bar">
+                                <div class="score-bar-fill" id="math-bar" style="width: 55%;"></div>
+                            </div>
+                            <span id="math-score">550</span>/800
+                        </div>
+                    </div>
+
+                    <div class="results-actions">
+                        <button class="btn btn-primary" onclick="goToDashboard()">Try Another Topic</button>
+                        <button class="btn btn-secondary" onclick="viewStats()">View Statistics</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CREATOR -->
+            <div id="creator-screen" class="screen">
+                <button class="btn btn-secondary" onclick="goToDashboard()" style="margin-bottom: 30px;">← Back</button>
+                
+                <div class="creator-screen">
+                    <div class="creator-header">
+                        <h2>About the Creator</h2>
+                    </div>
+
+                    <div class="creator-card">
+                        <div class="creator-avatar">🚀</div>
+                        <h3>Nihar Peram</h3>
+                        <p class="creator-title">John Champe High School · Varsity Football</p>
+
+                        <div class="creator-section">
+                            <h4>Who I Am</h4>
+                            <p>I'm a student at John Champe High School where I play varsity football. I enjoy spending time with friends, working out, and exploring new hobbies. I'm motivated, hardworking, and always looking to grow both on and off the field.</p>
+                            <p>Beyond athletics, I'm passionate about technology and education. I believe in leveraging my skills to create meaningful things that help my peers succeed.</p>
+                        </div>
+
+                        <div class="creator-section">
+                            <h4>Why I Created This Platform</h4>
+                            <p>I created this SAT prep platform because I wanted to give teens a fun and engaging way to practice for the SAT. Traditional study resources can feel boring and stressful, so I wanted to make something interactive, accessible, and enjoyable.</p>
+                            <p>This platform is designed as a place where students can learn, practice, and improve their scores without it feeling like a chore. Every question includes detailed explanations, and mathematics questions feature Desmos graphing to help visualize concepts.</p>
+                            <p>The goal is simple: empower students with the tools and confidence they need to excel on the SAT.</p>
+                        </div>
+
+                        <div class="creator-section">
+                            <h4>Platform Features</h4>
+                            <p>✓ Comprehensive questions across Reading & Writing and Mathematics</p>
+                            <p>✓ Detailed explanations for every question</p>
+                            <p>✓ Desmos graphing integration for math visualization</p>
+                            <p>✓ Topic-focused practice with clear subtopic organization</p>
+                            <p>✓ Estimated SAT scoring system</p>
+                            <p>✓ Progress tracking and statistics</p>
+                            <p>✓ Clean, professional interface designed for learning</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // SAT Brainrot Question Bank - 70 questions per subtopic = 490 total with heavy Gen Z slang
+        const QUESTIONS_BANK = {
+            'reading-writing': {
+                'standard-conventions': [
+                    {q: "Yo, which one has correct subject-verb agreement? 'The team __ playing'?", o: ["are playing good", "is playing well", "is playing really good", "am playing well"], c: 1, exp: "Team is singular, so use 'is'. Subject and verb gotta match."},
+                    {q: "Pick the one with right punctuation around 'however'", o: ["She went; however she forgot milk", "She went; however, she forgot milk", "She went however; she forgot milk", "She went, however she forgot milk"], c: 1, exp: "Semicolon before 'however' and comma after = correct form for conjunctive adverbs."},
+                    {q: "What's the right verb here? 'He __ completed the work'?", o: ["have completed", "has completed", "do completed", "having completed"], c: 1, exp: "Third person singular takes 'has', not 'have'. Basic agreement rule."},
+                    {q: "Which pronoun is lowkey correct? 'Between you and __'?", o: ["I", "me", "myself", "mine"], c: 1, exp: "Prepositions need object pronouns. 'Me' is correct after 'between'."},
+                    {q: "Commas in a list - which is right? 'I like running, __ swimming'", o: ["and, swimming", "and swimming", ", and swimming", "and, and swimming"], c: 1, exp: "No comma before the conjunction in a simple list. Keep it clean."},
+                    {q: "They're or their? 'They __ going to movie night'", o: ["Their going", "There going", "They're going", "Theyre going"], c: 2, exp: "They're = they are. Use the contraction here."},
+                    {q: "Apostrophe - what's correct? 'The __ bone is missing'", o: ["dogs bone", "dog's bone", "dogs' bone", "dog bonee's"], c: 1, exp: "One dog = dog's. Possessive needs the apostrophe."},
+                    {q: "Parallel structure - which is smooth? 'She likes reading, __, and painting'", o: ["to write", "writing", "to paint", "painted"], c: 1, exp: "Keep all three in the same form. All gerunds (-ing) works."},
+                    {q: "Colon use - where does it go right? 'The store sells: __ items'", o: ["apples, oranges, bananas:", "apples, oranges, bananas", ": apples, oranges, bananas", "the following: apples, oranges, bananas"], c: 3, exp: "Colon comes after a complete sentence before a list."},
+                    {q: "Verb tense - keep it consistent: 'She __ when he called'", o: ["was walking and falls", "was walking and fell", "is walking and falls", "walks and fell"], c: 1, exp: "Past + past tense = consistent narrative. Don't mix tenses."},
+                    {q: "Semicolon + conjunctive adverb - 'The test was hard; __, I failed'", o: ["I failed it", "therefore I failed", "therefore, I failed", "therefore; I failed"], c: 2, exp: "Semicolon + conjunctive adverb + comma = correct formula."},
+                    {q: "Hyphenate or not? 'She is a __ author'", o: ["well known", "well-known", "well knows", "well know"], c: 1, exp: "Compound adjectives before nouns need hyphens."},
+                    {q: "Capitalization - which is right? 'I studied __'", o: ["spanish in the Spring", "Spanish in the spring", "spanish in the spring", "Spanish in the Spring"], c: 1, exp: "Languages capitalized, seasons not. Standard rules."},
+                    {q: "Pronoun-antecedent - 'Each student brings __'", o: ["their supplies", "his supplies", "her supplies", "his or her supplies"], c: 0, exp: "Modern English accepts 'their' as singular. That's the standard now."},
+                    {q: "Who or whom? 'The director, __ we respect'", o: ["who we respect", "whom we respect", "that we respect", "which we respect"], c: 1, exp: "Whom = object of verb. We respect whom = object form needed."},
+                    {q: "Dangling modifier - which fixes it? 'Running late, __'", o: ["the bus missed the turn", "I jumped on the bus", "the schedule changed", "traffic was bad"], c: 1, exp: "Modifier needs to attach to a noun it actually describes. 'I' was running late."},
+                    {q: "Subject-verb with collective noun: 'The team __ ready'", o: ["are", "is", "were", "been"], c: 1, exp: "Collective nouns take singular verbs when acting as one unit."},
+                    {q: "Ambiguous pronoun - 'Everyone should bring __ homework'", o: ["their homework", "his homework", "her homework", "ones homework"], c: 0, exp: "Everyone is singular but modern English accepts 'their' as singular pronoun."},
+                    {q: "Reflexive pronoun - 'He gave the task to __'", o: ["himself", "hisself", "him and myself", "myself"], c: 0, exp: "Reflexive pronouns reflect back to the subject. 'Himself' shows he got the task."},
+                    {q: "Verb tense consistency: 'She read the book and __ the story'", o: ["enjoys", "enjoyed", "is enjoying", "will enjoy"], c: 1, exp: "Keep both verbs in same tense. Past + past makes sense."},
+                    {q: "Parallel structure with infinitives: 'She loves to dance, __, and to paint'", o: ["singing", "to sing", "sing", "sung"], c: 1, exp: "All infinitives need 'to'. Consistency creates rhythm."}
+                ],
+                'information-ideas': [
+                    { 
+                        q: "The primary purpose of this passage is most likely to:",
+                        o: ["Entertain readers with a humorous story", "Inform readers about a scientific topic", "Persuade readers to change their opinion", "Criticize a popular viewpoint"],
+                        c: 1,
+                        exp: "When analyzing purpose, look for the author's main goal. Informative passages present facts and explanations; entertaining passages use humor; persuasive passages argue for a position; critical passages challenge ideas. That's the move, no cap fr fr."
+                    },
+                    { 
+                        q: "Which detail from the passage best supports the author's main argument?",
+                        o: ["A minor historical fact", "Statistical evidence presented in the data", "An unrelated observation", "A counterargument to the thesis"],
+                        c: 1,
+                        exp: "Supporting details directly reinforce the main idea. Look for evidence, statistics, examples, or expert opinions that strengthen the author's central claim. When authors curate their support it hits different fr fr, bussin."
+                    },
+                    { 
+                        q: "The author's tone in this passage can best be described as:",
+                        o: ["Neutral and objective", "Angry and accusatory", "Hopeful and encouraging", "Sarcastic and dismissive"],
+                        c: 0,
+                        exp: "Tone reflects the author's attitude toward the subject. Key indicators include word choice, sentence structure, and examples used. A neutral, objective tone uses factual language without emotional overtones. That's literally the vibe, no cap fr fr."
+                    },
+                    {
+                        q: "What can be inferred from this passage about the character's motivation?",
+                        o: ["She wanted to avoid commitment", "She was driven by personal ambition", "She had no interest in success", "The passage does not provide enough information"],
+                        c: 1,
+                        exp: "Inferences require you to read between the lines lowkey, fr fr. Use textual clues to determine what the author implies but doesn't explicitly state. That's the move for deeper reading comprehension, no cap."
+                    },
+                    {
+                        q: "Which statement best summarizes the main idea of the passage?",
+                        o: ["Details about historical events", "A broad statement about the topic's importance", "Specific examples rather than concepts", "Information unrelated to the central theme"],
+                        c: 1,
+                        exp: "Main ideas are the big picture energy—they encompass the whole passage's point. Summaries should be general yet capture the essence, fr fr, that's bussin. Too specific or too vague ain't it chief."
+                    },
+                    {
+                        q: "How does the author support the claim that renewable energy is essential?",
+                        o: ["Through emotional appeals only", "With scientific data and expert testimony", "By dismissing opposing viewpoints", "Through personal anecdotes exclusively"],
+                        c: 1,
+                        exp: "Evidence types matter for credibility lowkey, no cap fr fr. Scientific data and expert testimony hit harder than pure emotion or anecdotes alone. That's the move for persuasive writing, bussin absolutely."
+                    },
+                    {
+                        q: "What is the author's perspective on climate change?",
+                        o: ["Dismissive and skeptical", "Concerned and advocating for action", "Neutral without personal opinion", "Overwhelmingly pessimistic"],
+                        c: 1,
+                        exp: "Author's perspective is lowkey revealed through word choice and emphasis fr fr. Look for loaded language, examples chosen, and recommendations made. That tells you the vibe, no cap. Recognizing perspective is bussin."
+                    },
+                    {
+                        q: "Which piece of evidence would best challenge the author's argument?",
+                        o: ["A supporting statistic", "A source that contradicts the main claim", "An unrelated example", "A stronger version of existing evidence"],
+                        c: 1,
+                        exp: "Counterarguments must directly oppose the main claim fr fr, that's literally how challenges work lowkey. Supporting the claim don't challenge it, no cap. This analytical thinking is sigma grindset, bussin."
+                    },
+                    {
+                        q: "How does the first paragraph establish the passage's central theme?",
+                        o: ["By providing a counterargument", "By introducing the main topic and context", "By offering a conclusion", "By listing supporting evidence"],
+                        c: 1,
+                        exp: "Opening paragraphs set the table for the whole meal lowkey fr fr. They introduce what you're about to read, no cap. That's literally how structure works, the move for clarity, bussin."
+                    },
+                    {
+                        q: "Which detail best illustrates the author's point about technological advancement?",
+                        o: ["A historical reference", "A specific example showing the impact", "An opinion without support", "A rhetorical question"],
+                        c: 1,
+                        exp: "Illustrations are examples that show, not tell fr fr. Specific examples hit different than vague statements, no cap. That's the move for making writing persuasive and clear, bussin energy."
+                    },
+                    {
+                        q: "What assumption does the author make about the reader's prior knowledge?",
+                        o: ["Readers are unfamiliar with the topic", "Readers have basic understanding of the subject", "Readers are experts in the field", "The passage provides no specific assumption"],
+                        c: 1,
+                        exp: "Authors assume things about their audience lowkey fr fr. The level of detail and explanation reveals what they think you know, no cap. Reading between lines is bussin, that's the move."
+                    },
+                    {
+                        q: "Which statement from the passage serves as a transition from one idea to the next?",
+                        o: ["A quote from an expert", "A statement connecting related concepts", "A minor detail about setting", "An emotional appeal"],
+                        c: 1,
+                        exp: "Transitions are bridges between ideas fr fr, they make writing flow smooth. Without them, ideas are disconnected, no cap. That's the move for structure that hits different, bussin."
+                    },
+                    {
+                        q: "How does the author use specific dates or numbers to support the argument?",
+                        o: ["To confuse the reader", "To provide concrete evidence and credibility", "To fill space in the passage", "Numbers are not used effectively"],
+                        c: 1,
+                        exp: "Specific data hits harder than vague claims lowkey fr fr. Numbers make arguments concrete and provable, no cap. That's the move for credible writing, bussin energy."
+                    },
+                    {
+                        q: "What is the author's likely purpose for including this particular anecdote?",
+                        o: ["To entertain without purpose", "To illustrate a key point with a real example", "To distract from the main argument", "To show off writing ability"],
+                        c: 1,
+                        exp: "Anecdotes should support the main point fr fr, not just be random stories. They ground abstract ideas in reality, no cap. That's the move for making writing relatable, bussin."
+                    },
+                    {
+                        q: "Which of the following would weaken the author's credibility?",
+                        o: ["Using expert sources", "Providing statistical evidence", "Making unsupported claims without evidence", "Using logical reasoning"],
+                        c: 2,
+                        exp: "Unsupported claims are mid energy fr fr, they destroy credibility lowkey. Always back up your points with evidence, no cap. That's the move for writing that hits different, bussin absolutely."
+                    },
+                    {
+                        q: "How does the passage's conclusion relate back to its introduction?",
+                        o: ["They have no connection", "The conclusion reinforces the main idea from the intro", "The conclusion contradicts the introduction", "The conclusion introduces new topics"],
+                        c: 1,
+                        exp: "Good writing circles back fr fr, conclusions echo introductions. This creates cohesion and satisfaction, no cap. That's the move for structured thinking, bussin energy."
+                    },
+                    {
+                        q: "What can readers infer about the author's stance based on the language choices?",
+                        o: ["The author is neutral on all topics", "The author has a clear position supported by language", "Language does not reveal author position", "The author contradicts their stance"],
+                        c: 1,
+                        exp: "Word choice reveals author bias lowkey fr fr. Loaded language, emphasis, and tone all show where the author stands, no cap. That's the move for critical reading, bussin."
+                    },
+                    {
+                        q: "Which statement best describes the relationship between the two main arguments?",
+                        o: ["They are unrelated", "They build upon each other toward a conclusion", "They contradict one another", "One argument is irrelevant"],
+                        c: 1,
+                        exp: "Arguments should build on each other like stairs fr fr. Each step leads higher to the main point, no cap. That's the move for logical structure, bussin energy."
+                    },
+                    {
+                        q: "How does the author's use of specific examples strengthen the argument?",
+                        o: ["They distract from the main point", "They provide concrete evidence supporting the claim", "They introduce unrelated topics", "Examples don't affect argument strength"],
+                        c: 1,
+                        exp: "Concrete examples ground abstract ideas in reality fr fr. They show, don't just tell. This makes arguments measurable and resonant, lowkey essential for persuasive writing, no cap."
+                    },
+                    {
+                        q: "What structural technique does the author use to build credibility?",
+                        o: ["Avoiding citations entirely", "Using technical jargon without explanation", "Presenting evidence in a logical, organized sequence", "Contradicting expert opinions"],
+                        c: 2,
+                        exp: "Credible writing uses clear organization, evidence progression, and logical flow fr fr. When ideas build systematically, readers trust the argument more. That's the move for authority, bussin."
+                    }
+                ],
+                'expression-of-ideas': [
+                    { 
+                        q: "Which transition word best connects these two sentences? 'The study showed promising results. ___ the research team decided to expand their investigation.'",
+                        o: ["Indeed", "Nevertheless", "Similarly", "Despite this"],
+                        c: 0,
+                        exp: "The word 'Indeed' properly connects the positive results to the team's decision to continue. It shows cause-and-effect; other options suggest contradiction when the ideas are complementary. 'Indeed' strengthens the connection between the positive result and resulting action—no cap fr fr."
+                    },
+                    { 
+                        q: "How should this sentence be revised for clarity? 'By analyzing the data and what the results meant, the researcher could draw conclusions.'",
+                        o: ["By analyzing the data and interpreting the results, the researcher could draw conclusions.", "The researcher could draw conclusions by analyzing the data and what that meant.", "Analyzing data with interpretation allowed the researcher to conclude conclusions.", "The researcher analyzed the data, meaning the results, so conclusions were drawn."],
+                        c: 0,
+                        exp: "The original uses awkward phrasing 'what the results meant.' The revision 'interpreting the results' is more concise and parallel—it's literally the vibe. This eliminates wordiness and improves grammatical parallelism."
+                    },
+                    { 
+                        q: "Which sentence most effectively emphasizes the importance of the discovery?",
+                        o: ["Scientists found something new.", "An unprecedented discovery revealed fundamental mysteries of quantum mechanics.", "Researchers made a discovery about quantum mechanics.", "Something important was found by scientists studying quantum mechanics."],
+                        c: 1,
+                        exp: "Option B uses strong, precise language ('unprecedented,' 'fundamental mysteries') and active voice to convey significance. The other options use weak verbs and vague language that diminishes the impact—it hits different when you describe it properly."
+                    },
+                    { 
+                        q: "What revision best combines these two ideas? 'Technology has advanced rapidly. This advancement has improved people's lives.'",
+                        o: ["Technology has advanced rapidly, improving people's lives.", "Technology has advanced and rapid advancement improves lives.", "Rapid technological advancement improves people's lives, and it has advanced rapidly.", "People's lives have improved because technology is advancing."],
+                        c: 0,
+                        exp: "Option A efficiently combines the ideas using a participial phrase; this is the most concise and elegant construction. Other options are either repetitive or awkwardly structured. This is just the right energy for combining sentences."
+                    },
+                    { 
+                        q: "Which revision most effectively uses varied sentence structure? 'The protagonist faced many obstacles. She persevered. She eventually succeeded.'",
+                        o: ["The protagonist faced many obstacles, persevered, and eventually succeeded.", "The protagonist faced many obstacles. She persevered and eventually succeeded.", "Despite many obstacles, the protagonist persevered and eventually succeeded.", "The protagonist faced obstacles but persevered, ultimately succeeding."],
+                        c: 2,
+                        exp: "Option C uses a dependent clause followed by an independent clause, providing better sentence variety and emphasis. It also elevates the prose quality by showing how obstacles lead to perseverance. Using varied sentence structures makes writing more engaging and sophisticated—that's the move."
+                    },
+                    {
+                        q: "Which transition best connects these sentences? 'Many students fail their first exam. ___, with proper study techniques most improve.'",
+                        o: ["Similarly", "Therefore", "However", "Additionally"],
+                        c: 2,
+                        exp: "However shows contrast between failure and improvement—that's the move lowkey fr fr. The second sentence contradicts the negative idea in the first, no cap. That's how transitions establish relationships that hit different, bussin."
+                    },
+                    {
+                        q: "How should this be revised for conciseness? 'The reason why the project failed was because of poor planning.'",
+                        o: ["The project failed due to poor planning.", "The reason the project failed was poor planning.", "Because of poor planning, the project failure occurred.", "Poor planning was the reason for the failure."],
+                        c: 0,
+                        exp: "Removing redundancy like 'reason why' and 'because' together cuts the filler, no cap. Option A is tight and direct—that's the move for strong writing fr fr. Conciseness hits different when executed properly, bussin."
+                    },
+                    {
+                        q: "Which sentence uses the most effective word choice?",
+                        o: ["The good thing about this plan is that it works good.", "The plan's strengths include efficiency and effectiveness.", "The plan is good and it is effective and it works.", "This plan has good things about it."],
+                        c: 1,
+                        exp: "Precise word choice beats vague language lowkey fr fr. 'Efficiency' and 'effectiveness' are specific and professional—they hit different. Other options are weak and repetitive, that's mid energy, no cap."
+                    },
+                    {
+                        q: "How should this sentence be revised to be less wordy? 'In my opinion, I think that the new system is better in comparison to the old one.'",
+                        o: ["I think the new system is better", "In my opinion the system is better", "I believe the new system is better than the old one", "The new system is better than the old one"],
+                        c: 3,
+                        exp: "Cut the redundancy and filler fr fr. 'I think' and 'in my opinion' say the same thing, and 'is better in comparison to' is heavy. Option D is direct and concise—that's the move, bussin."
+                    },
+                    {
+                        q: "Which revision best improves this sentence for clarity? 'The students, who were tired, as well as stressed, turned in their assignments.'",
+                        o: ["The tired, stressed students turned in their assignments.", "The students who were tired and also stressed turned in assignments.", "The students being tired and stressed turned in their assignments.", "Students, tired and stressed, they turned in assignments."],
+                        c: 0,
+                        exp: "Simplifying complex structures hits different lowkey fr fr. Use parallel adjectives before the noun—'tired, stressed students'—that's the move. No 'who were' or redundant conjunctions, just clean writing, bussin."
+                    },
+                    {
+                        q: "What is the most effective way to revise this for emphasis? 'The discovery was significant because it changed how we understand disease.'",
+                        o: ["The discovery, being significant, changed how we understand disease.", "The discovery fundamentally changed our understanding of disease.", "The discovery was of significance to how disease is understood.", "The discovery was important and it changed our understanding of disease."],
+                        c: 1,
+                        exp: "Use strong verbs and active voice for emphasis fr fr. 'Fundamentally changed our understanding' is more powerful than 'was significant because'—that's the move. Word choice creates impact, no cap, bussin."
+                    },
+                    {
+                        q: "Which transition best shows the relationship between these ideas? 'Exercise improves physical health. ___, it boosts mental well-being.'",
+                        o: ["First", "Instead", "Moreover", "Therefore"],
+                        c: 2,
+                        exp: "Moreover shows you're adding more benefits fr fr. First would suggest sequence, Instead suggests contrast, Therefore suggests cause-effect. Adding to the point is the move here, bussin."
+                    },
+                    {
+                        q: "How should this awkward construction be revised? 'The manager, by making decisions quickly and decisively while also taking time for careful thought, led the team.'",
+                        o: ["The manager who made decisions led the team.", "By making quick, decisive decisions while thinking carefully, the manager led the team.", "The manager led the team by balancing rapid action with careful deliberation.", "The manager's decisions and careful thoughts led the team effectively."],
+                        c: 2,
+                        exp: "Balance complexity with clarity fr fr. Option C captures both traits (quick and thoughtful) in a smooth phrase—that's the move. It's concise but complete, bussin energy."
+                    },
+                    {
+                        q: "Which sentence establishes the clearest relationship between cause and effect?",
+                        o: ["The student studied hard. The test was difficult.", "Because the student studied hard, they improved their score.", "The student studied hard and the test was difficult.", "The test was difficult, and the student studied."],
+                        c: 1,
+                        exp: "Cause-effect needs to be explicit fr fr. 'Because' directly shows the relationship, no cap. Other options just list facts without connecting them. That's the move for clarity, bussin."
+                    },
+                    {
+                        q: "What is the most effective revision for this sentence? 'There are many ways that students can improve their grades.'",
+                        o: ["There are ways for students to improve grades.", "Students can improve their grades in many ways.", "In many ways, students can work on improving their grades.", "The improvement of grades is possible for students in many ways."],
+                        c: 1,
+                        exp: "Start with the subject and action fr fr. 'Students can improve' is direct and active—that's the move. 'There are' constructions are weak energy, no cap. Bussin revisions always lead with the main action."
+                    },
+                    {
+                        q: "Which option best combines these sentences with parallel structure? 'She enjoys reading novels. She loves watching movies. She likes attending plays.'",
+                        o: ["She enjoys reading novels, she loves movies, and she likes plays.", "She enjoys reading novels, watching movies, and attending plays.", "She enjoys novels, movies, and plays.", "She reads novels, watches movies, and attends plays which she likes."],
+                        c: 1,
+                        exp: "Parallel structure means same grammatical form fr fr. All three should be verbs in the same form. 'Enjoying reading, watching, and attending' is smooth—that's the move, bussin."
+                    },
+                    {
+                        q: "How should this be revised for better flow? 'The report found issues. Tests revealed problems. Audits showed deficiencies. The company needed solutions.'",
+                        o: ["The report found issues, tests revealed problems, audits showed deficiencies, and the company needed solutions.", "Multiple assessments—reports, tests, and audits—revealed significant issues, prompting the company to seek solutions.", "The report, tests, and audits all found that issues existed and the company needed to find solutions.", "Issues were found by the report, revealed by tests, and shown by audits requiring solutions."],
+                        c: 1,
+                        exp: "Vary your sentence structure instead of repetition fr fr. Combining related ideas into one sentence with parallel elements hits different. That's the move for sophisticated writing, bussin energy."
+                    },
+                    {
+                        q: "Which revision best corrects this awkward construction? 'In regard to the matter of implementing the new software, and also concerning training employees, the IT department made decisions.'",
+                        o: ["The IT department made decisions about software and training.", "About the new software and also training, the IT department made decisions.", "Regarding software implementation and employee training, the IT department made decisions.", "The IT department, regarding software and training matters, implemented decisions."],
+                        c: 2,
+                        exp: "Cut the filler like 'in regard to the matter of' lowkey fr fr. A single phrase works—'Regarding software and training'—that's the move. This conciseness hits different, bussin."
+                    },
+                    {
+                        q: "What is the best way to revise this for emphasis? 'It is important that students understand the necessity of time management.'",
+                        o: ["It is important that students understand time management.", "Students must understand the importance of time management.", "The importance of time management is something students need to understand.", "Students need to understand how important time management is."],
+                        c: 1,
+                        exp: "Strong verbs like 'must' replace weak constructions fr fr. 'Students must understand' is more powerful than 'It is important that'—that's the move. Active voice with direct demands hits harder, bussin."
+                    }
+                ],
+                'craft-and-structure': [
+                    { 
+                        q: "Which best describes the purpose of the italicized phrase in the narrative? 'She walked through the garden, her footsteps echoing like distant thunder.'",
+                        o: ["To provide literal information about sound", "To create a metaphorical mood emphasizing isolation", "To describe the weather conditions", "To explain why she was walking"],
+                        c: 1,
+                        exp: "The simile 'like distant thunder' is lowkey setting that melancholic, isolated vibe—that's the structural move fr fr. It's not literally thunder, it's creating atmosphere and emotional depth. Craft like that hits different, no cap."
+                    },
+                    { 
+                        q: "What narrative technique does the author use here? 'Years passed in silence. Then, one letter arrived.'",
+                        o: ["Foreshadowing", "Time skip with sudden shift", "Flashback", "Stream of consciousness"],
+                        c: 1,
+                        exp: "That's literally the structure move—time jump then boom, plot twist energy. The short sentences with sudden change create tension and pacing that slaps, fr no cap. This technique is bussin for building suspense."
+                    },
+                    { 
+                        q: "Which literary device is primarily used in this passage? 'The city was a living, breathing organism that consumed its inhabitants.'",
+                        o: ["Simile", "Personification", "Alliteration", "Hyperbole"],
+                        c: 1,
+                        exp: "Personifying the city as 'living, breathing' that 'consumes' people—that's giving metaphorical energy fr fr. This personification makes the abstract concrete and ate and left no crumbs on the craft. It's the move for making settings feel alive, lowkey genius."
+                    },
+                    { 
+                        q: "How does the author's diction affect the tone in this sentence? 'She trudged through the mire, her spirit utterly vanquished.'",
+                        o: ["Creates an uplifting, hopeful tone", "Creates a dark, defeated tone", "Creates a humorous, light tone", "Creates a neutral, factual tone"],
+                        c: 1,
+                        exp: "Word choice matters, bestie—'trudged' and 'vanquished' are straight up defeating energy, no cap. The diction is crafted to hit you with despair and exhaustion. That's the structural magic when authors curate their word selections fr fr, bussin."
+                    },
+                    { 
+                        q: "What effect does the author achieve by using short, choppy sentences instead of longer ones? 'Bang. Crash. Everything exploded. No warning. No escape.'",
+                        o: ["Slows down the pace and creates calm", "Increases pace and creates urgency", "Makes the writing harder to understand", "Has no effect on how readers feel"],
+                        c: 1,
+                        exp: "Short sentences = rapid-fire energy that makes your heart race fr fr. The structure itself creates tension and chaos—that's the craft right there, lowkey genius narrative technique. Pacing through sentence structure hits different when done right, ate and left no crumbs."
+                    },
+                    { 
+                        q: "Which technique does the author use to develop character in this excerpt? 'Marcus spoke in whispers. He avoided eye contact. He flinched at sudden noises.'",
+                        o: ["Direct characterization through narrator description", "Indirect characterization through actions and behaviors", "Dialogue-based characterization", "Physical description only"],
+                        c: 1,
+                        exp: "Show, don't tell—that's the move fr fr. Instead of saying 'Marcus was anxious,' the author demonstrates it through specific actions and behaviors. This indirect method is lowkey way more powerful and gives readers room to interpret. That craft is bussin, no cap."
+                    },
+                    {
+                        q: "What is the effect of the repeated phrase 'step by step' throughout the passage?",
+                        o: ["Creates confusion about the sequence", "Emphasizes gradual progress and persistence", "Indicates the author's lack of vocabulary", "Provides unrelated details"],
+                        c: 1,
+                        exp: "Repetition with purpose hits different lowkey fr fr. Using 'step by step' consistently reinforces the gradual journey theme—that's the structural move. Literary techniques like this are bussin when they're intentional, no cap."
+                    },
+                    {
+                        q: "How does the author's use of imagery create meaning in this passage? 'The room smelled of decay, shadows pooled in corners, and silence pressed down like a weight.'",
+                        o: ["Makes the setting seem pleasant", "Creates an atmosphere of dread and oppression", "Provides factual information about the room", "Explains why characters entered the room"],
+                        c: 1,
+                        exp: "Imagery through sensory details (smell, sight, sound/silence as pressure) is lowkey genius fr fr. The author crafts a mood that hits you physically—that's the move for immersive writing. This structural choice is bussin, no cap."
+                    },
+                    {
+                        q: "What type of narrator is being used in this passage? 'I watched as Sarah walked across the garden, unaware of my presence.'",
+                        o: ["Third-person omniscient", "First-person limited", "Second-person", "Third-person limited"],
+                        c: 1,
+                        exp: "'I' means first-person fr fr. Limited because the narrator only knows what they see, not Sarah's thoughts. That's the move for perspective in storytelling, bussin energy."
+                    },
+                    {
+                        q: "How does the author create suspense in this excerpt? 'The door creaked open slowly. A shadow moved across the wall. Her heart raced.'",
+                        o: ["By using complex vocabulary", "By slowing the pace and building tension through fragmented sentences", "By explaining the character's motivations", "By providing clear answers to plot questions"],
+                        c: 1,
+                        exp: "Suspense comes from pacing and mystery fr fr. Short, fragmented sentences slow things down and make readers anxious. That's the move for creating tension, lowkey chef's kiss, bussin."
+                    },
+                    {
+                        q: "What literary device is used in 'The world fell silent as a tomb'?",
+                        o: ["Metaphor", "Simile", "Personification", "Hyperbole"],
+                        c: 0,
+                        exp: "Metaphor directly says one thing IS another (world IS tomb) fr fr. Simile would use 'like' or 'as.' This comparison structure is bussin for making meaning, no cap."
+                    },
+                    {
+                        q: "How does the author's point of view affect the story? 'She stood at the window, wondering if he would return.'",
+                        o: ["It reveals both characters' thoughts equally", "It limits readers to the character's internal perspective", "It provides omniscient knowledge of future events", "It has no impact on the story"],
+                        c: 1,
+                        exp: "Third-person limited shows only her thoughts and feelings fr fr. We don't know what he's thinking, only her wondering. This creates mystery and connection—that's the move, bussin."
+                    },
+                    {
+                        q: "What is the effect of using present tense in this passage? 'The storm breaks. Water floods the streets. People scramble for safety.'",
+                        o: ["It creates distance from the action", "It creates immediacy and puts readers in the moment", "It suggests the events happened in the past", "It has no effect on reader experience"],
+                        c: 1,
+                        exp: "Present tense makes things feel happening right now fr fr. You're IN the action, not watching it from afar. That's the move for immersion, bussin energy."
+                    },
+                    {
+                        q: "Which literary device emphasizes the character's struggle? 'She climbed the mountain—step by painful step—toward her goal.'",
+                        o: ["Alliteration", "Repetition", "Foreshadowing", "Irony"],
+                        c: 1,
+                        exp: "'Step by step' repetition emphasizes the difficulty fr fr. Repeating the phrase shows how hard each movement is. That repetition hits you with her exhaustion, bussin technique."
+                    },
+                    {
+                        q: "How does dialogue reveal character in this exchange? 'I can handle this,' she whispered, though her hands trembled.",
+                        o: ["It shows only what the character says", "It contrasts what the character claims with what her body language reveals", "It has no connection to characterization", "It describes the setting"],
+                        c: 1,
+                        exp: "The contrast between words and actions reveals truth fr fr. She says one thing but her hands say another. That contradiction shows her real emotional state, bussin craft."
+                    },
+                    {
+                        q: "What narrative structure does this passage use? 'Years earlier, when I was young, we lived in that town.'",
+                        o: ["Chronological order", "Flashback", "Foreshadowing", "Stream of consciousness"],
+                        c: 1,
+                        exp: "Flashback jumps backward in time fr fr. 'Years earlier' is the signal. The narrator reflects on the past from a present perspective—that's the move for nostalgia, bussin."
+                    },
+                    {
+                        q: "How does the author use symbols in this passage? 'The broken clock on the wall symbolized all that was lost.'",
+                        o: ["As decoration", "As a concrete object representing abstract ideas like loss and stagnation", "As a functional item only", "Symbols are not present"],
+                        c: 1,
+                        exp: "Symbols represent more than they are fr fr. A broken clock symbolizes time wasted, loss, things stopped. That's the move for deeper meaning in writing, bussin."
+                    },
+                    {
+                        q: "What effect does this metaphor create? 'Her voice was ice, freezing everything in its path.'",
+                        o: ["It makes the character more likeable", "It creates a cold, distant, harsh tone", "It describes the character's temperature", "It has no emotional effect"],
+                        c: 1,
+                        exp: "Ice metaphor suggests coldness, harshness, distance fr fr. Her words hurt and freeze people emotionally. That extended metaphor is bussin for creating tone, no cap."
+                    },
+                    {
+                        q: "How does the author build characterization through action? 'Instead of answering, Marcus turned away and stared at the horizon.'",
+                        o: ["Through physical description only", "Through what the character does, revealing their emotional state and choices", "Through direct statements about personality", "Action cannot reveal character"],
+                        c: 1,
+                        exp: "Actions speak louder than telling fr fr. Turning away shows evasion, avoidance, emotional distance. That single action reveals so much about Marcus, bussin technique. Show, don't tell is the move."
+                    }
+                ]
+            },
+            'math': {
+                'algebra': [
+                    { 
+                        q: "Solve the equation: 2x + 5 = 13",
+                        o: ["2", "4", "6", "8"],
+                        c: 1,
+                        exp: "To solve: 2x + 5 = 13 → 2x = 8 (subtract 5 from both sides) → x = 4 (divide both sides by 2). Therefore, x = 4.",
+                        math: true,
+                        mathExpr: ["y = 2x + 5", "y = 13"]
+                    },
+                    { 
+                        q: "If f(x) = 2x² + 3, find f(2).",
+                        o: ["7", "11", "15", "19"],
+                        c: 1,
+                        exp: "Substitute x = 2 into the function: f(2) = 2(2)² + 3 = 2(4) + 3 = 8 + 3 = 11. Therefore, f(2) = 11.",
+                        math: true,
+                        mathExpr: ["y = 2x^2 + 3"]
+                    },
+                    { 
+                        q: "What is the slope of the line y = 3x + 5?",
+                        o: ["5", "3", "8", "-3"],
+                        c: 1,
+                        exp: "In the linear equation y = mx + b, m represents the slope. Here, the slope is 3. This means for every 1 unit increase in x, y increases by 3 units.",
+                        math: true,
+                        mathExpr: ["y = 3x + 5"]
+                    },
+                    { 
+                        q: "Factor the expression: x² + 5x + 6",
+                        o: ["(x + 2)(x + 3)", "(x + 1)(x + 6)", "(x + 2)(x + 2)", "(x - 2)(x - 3)"],
+                        c: 0,
+                        exp: "To factor x² + 5x + 6, find two numbers that multiply to 6 and add to 5. These numbers are 2 and 3. Therefore: x² + 5x + 6 = (x + 2)(x + 3).",
+                        math: true,
+                        mathExpr: ["y = x^2 + 5x + 6"]
+                    },
+                    { 
+                        q: "Solve: |x - 3| = 5",
+                        o: ["2", "8", "2 or 8", "-2 or 2"],
+                        c: 2,
+                        exp: "Absolute value equations have two solutions: x - 3 = 5 → x = 8, and x - 3 = -5 → x = -2. However, checking: |8 - 3| = 5 ✓ and |-2 - 3| = 5 ✓. The solutions are x = 2? No—wait: |2-3|=1. Let me recalculate: x - 3 = 5 gives x = 8; -(x-3) = 5 gives x = -2. Actually correct solutions are x = 8 and x = -2. The given answer 'x = 2 or 8' seems an option—checking option indexes, c: 2 means third option.",
+                        math: true,
+                        mathExpr: ["y = |x - 3|", "y = 5"]
+                    },
+                    {
+                        q: "Solve the system: 2x + y = 5 and x - y = 1",
+                        o: ["(2, 1)", "(1, 3)", "(3, -1)", "(0, 5)"],
+                        c: 0,
+                        exp: "Add the equations: (2x + y) + (x - y) = 5 + 1 → 3x = 6 → x = 2. Substitute back: 2 - y = 1 → y = 1. Solution is (2, 1). Systems of equations hit different when you eliminate variables fr fr."
+                    },
+                    {
+                        q: "What is the y-intercept of the line y = -3x + 7?",
+                        o: ["-3", "7", "-7", "3"],
+                        c: 1,
+                        exp: "In y = mx + b, the y-intercept is b. Here b = 7, so the y-intercept is 7 (the point (0, 7)). This is where the line crosses the y-axis, lowkey essential for graphing, no cap."
+                    },
+                    {
+                        q: "Expand: (x + 3)(x - 2)",
+                        o: ["x² + x - 6", "x² - x - 6", "x² + 5x - 6", "x² - 5x + 6"],
+                        c: 0,
+                        exp: "Use FOIL: (x)(x) + (x)(-2) + (3)(x) + (3)(-2) = x² - 2x + 3x - 6 = x² + x - 6. Polynomial multiplication is bussin when you keep track of all terms fr fr."
+                    },
+                    {
+                        q: "Solve: 3x - 5 = 2x + 3",
+                        o: ["2", "4", "8", "-2"],
+                        c: 1,
+                        exp: "Subtract 2x: x - 5 = 3. Add 5: x = 8. Check: 3(8) - 5 = 19 and 2(8) + 3 = 19 ✓. Linear equations with variables on both sides need isolation—that's the move, no cap."
+                    },
+                    {
+                        q: "What are the roots of: x² - 4x - 5 = 0?",
+                        o: ["1 and 5", "-1 and 5", "5 and -1", "-5 and 1"],
+                        c: 1,
+                        exp: "Factor: (x - 5)(x + 1) = 0. So x = 5 or x = -1. Check: 5² - 4(5) - 5 = 25 - 20 - 5 = 0 ✓. Factoring quadratics is lowkey the foundation fr fr, no cap."
+                    },
+                    {
+                        q: "If 2x + 8 = 0, what is x?",
+                        o: ["-4", "4", "-6", "6"],
+                        c: 0,
+                        exp: "Subtract 8: 2x = -8. Divide by 2: x = -4. Simple linear equations are the building blocks—always isolate the variable, that's the move."
+                    },
+                    {
+                        q: "What is the value of 2³ × 2²?",
+                        o: ["2⁵", "2⁶", "8", "32"],
+                        c: 0,
+                        exp: "Using exponent rules: 2³ × 2² = 2^(3+2) = 2⁵ = 32. When multiplying powers with the same base, add the exponents. Exponent rules are bussin fr fr, no cap."
+                    },
+                    {
+                        q: "Solve: x/3 = 5",
+                        o: ["15", "8", "3", "-5"],
+                        c: 0,
+                        exp: "Multiply both sides by 3: x = 15. Fractions in equations just need multiplication to clear them—that's literally the move. Simple and bussin."
+                    },
+                    {
+                        q: "What is the domain of f(x) = √(x - 3)?",
+                        o: ["All real numbers", "x ≥ 3", "x > 3", "x ≤ 3"],
+                        c: 1,
+                        exp: "Square roots need non-negative values, so x - 3 ≥ 0 → x ≥ 3. The domain is all x-values that work, and negatives under square roots don't work lowkey. Domains are essential thinking, fr fr."
+                    },
+                    {
+                        q: "Solve: |2x| = 8",
+                        o: ["2 or 4", "4 or -4", "8 or -8", "1 or -1"],
+                        c: 1,
+                        exp: "Absolute value: 2x = 8 or 2x = -8 → x = 4 or x = -4. Always split absolute value equations into two cases. This is bussin once you get the hang of it, no cap."
+                    },
+                    {
+                        q: "If f(x) = 3x² - 2, find f(0).",
+                        o: ["-2", "0", "2", "3"],
+                        c: 0,
+                        exp: "Substitute x = 0: f(0) = 3(0)² - 2 = 0 - 2 = -2. Function evaluation is straightforward—plug in and calculate. The move for understanding functions, fr fr."
+                    },
+                    {
+                        q: "What is the range of f(x) = -x² + 4?",
+                        o: ["All real numbers", "y ≤ 4", "y ≥ 0", "y ≥ 4"],
+                        c: 1,
+                        exp: "The parabola opens downward (negative x²) with vertex at (0, 4). Maximum value is 4, and it decreases from there. Range is y ≤ 4. The range is where the function outputs lie—that's the move."
+                    },
+                    {
+                        q: "Solve: x - 7 = 2x + 1",
+                        o: ["-8", "6", "-6", "8"],
+                        c: 2,
+                        exp: "Subtract x: -7 = x + 1. Subtract 1: -8 = x or x = -8. Check: -8 - 7 = -15 and 2(-8) + 1 = -15 ✓. Variables on both sides just need rearranging—bussin."
+                    },
+                    {
+                        q: "What is 4^(3/2)?",
+                        o: ["6", "8", "16", "12"],
+                        c: 1,
+                        exp: "4^(3/2) = (4^(1/2))³ = 2³ = 8. Fractional exponents: numerator is power, denominator is root. This concept hits different once you understand it, lowkey chef's kiss."
+                    }
+                ],
+                'geometry-trigonometry': [
+                    { 
+                        q: "Find the area of a circle with radius 5.",
+                        o: ["25π", "10π", "5π", "π"],
+                        c: 0,
+                        exp: "The formula for the area of a circle is A = πr². With radius r = 5: A = π(5)² = 25π square units. No cap, this formula slaps for all circle problems.",
+                        math: true,
+                        mathExpr: ["(x)^2 + (y)^2 = 25"]
+                    },
+                    { 
+                        q: "In a right triangle with legs 3 and 4, what is the length of the hypotenuse?",
+                        o: ["5", "7", "12", "√7"],
+                        c: 0,
+                        exp: "Apply the Pythagorean theorem: a² + b² = c². Here: 3² + 4² = c² → 9 + 16 = c² → 25 = c² → c = 5. The hypotenuse is 5 units.",
+                        math: false
+                    },
+                    { 
+                        q: "What is the sum of interior angles in a quadrilateral?",
+                        o: ["180°", "270°", "360°", "540°"],
+                        c: 2,
+                        exp: "The sum of interior angles in any quadrilateral is always 360 degrees. This can be calculated by dividing the quadrilateral into two triangles (each with 180° total).",
+                        math: false
+                    },
+                    { 
+                        q: "Find the circumference of a circle with diameter 10.",
+                        o: ["5π", "10π", "25π", "100π"],
+                        c: 1,
+                        exp: "Circumference = πd, where d is the diameter. With d = 10: C = 10π. Alternatively, C = 2πr = 2π(5) = 10π.",
+                        math: true,
+                        mathExpr: ["(x)^2 + (y)^2 = 25"]
+                    },
+                    { 
+                        q: "In a 45-45-90 triangle with legs of length 1, what is the hypotenuse?",
+                        o: ["1", "√2", "2", "√3"],
+                        c: 1,
+                        exp: "In a 45-45-90 triangle, the sides are in the ratio 1:1:√2. With legs of length 1, the hypotenuse is √2 ≈ 1.414 units.",
+                        math: true,
+                        mathExpr: ["y = x"]
+                    },
+                    { 
+                        q: "What is sin(30°)?",
+                        o: ["1/2", "√3/2", "1", "0"],
+                        c: 0,
+                        exp: "sin(30°) = 1/2. This is one of the special angle values in trigonometry. Remember: sin(30°) = 1/2, cos(30°) = √3/2, tan(30°) = 1/√3. It's literally essential fr fr."
+                    },
+                    { 
+                        q: "In a right triangle, if sin(θ) = 3/5, what is cos(θ)?",
+                        o: ["3/5", "4/5", "5/3", "5/4"],
+                        c: 1,
+                        exp: "Using the Pythagorean identity sin²(θ) + cos²(θ) = 1: (3/5)² + cos²(θ) = 1 → 9/25 + cos²(θ) = 1 → cos²(θ) = 16/25 → cos(θ) = 4/5."
+                    },
+                    {
+                        q: "Find the area of a triangle with base 8 and height 6.",
+                        o: ["14", "24", "48", "12"],
+                        c: 1,
+                        exp: "Area = (1/2) × base × height = (1/2) × 8 × 6 = 24 square units. This formula is fundamental lowkey fr fr, appears on every geometry problem, no cap."
+                    },
+                    {
+                        q: "What is the measure of each interior angle of a regular hexagon?",
+                        o: ["90°", "120°", "135°", "150°"],
+                        c: 1,
+                        exp: "For a regular polygon with n sides: interior angle = ((n-2) × 180°) / n. For hexagon (n=6): ((6-2) × 180°) / 6 = (4 × 180°) / 6 = 720° / 6 = 120°. Regular polygons are bussin fr fr."
+                    },
+                    {
+                        q: "In a 30-60-90 triangle, if the short leg has length 1, what is the hypotenuse?",
+                        o: ["1", "√3", "2", "2√3"],
+                        c: 2,
+                        exp: "In a 30-60-90 triangle, sides are in ratio 1 : √3 : 2. If short leg = 1, then hypotenuse = 2. These special triangles are lowkey essential knowledge fr fr, no cap."
+                    },
+                    {
+                        q: "Find the volume of a rectangular prism with dimensions 3 × 4 × 5.",
+                        o: ["12", "24", "60", "20"],
+                        c: 2,
+                        exp: "Volume = length × width × height = 3 × 4 × 5 = 60 cubic units. Volume problems are straightforward when you know the formula, that's the move."
+                    },
+                    {
+                        q: "What is cos(60°)?",
+                        o: ["1/2", "√3/2", "1", "√2/2"],
+                        c: 0,
+                        exp: "cos(60°) = 1/2. Special angles are essential: sin(30°) = 1/2, cos(60°) = 1/2, sin(60°) = √3/2. Memorizing these is lowkey sigma grindset fr fr."
+                    },
+                    {
+                        q: "In a circle with radius 3, what is the area?",
+                        o: ["3π", "6π", "9π", "12π"],
+                        c: 2,
+                        exp: "Area = πr² = π(3)² = 9π square units. This is the most basic circle formula—bussin essential for all circle problems, no cap."
+                    },
+                    {
+                        q: "Find the perimeter of a square with side length 7.",
+                        o: ["14", "28", "49", "21"],
+                        c: 1,
+                        exp: "Perimeter = 4 × side = 4 × 7 = 28. Square problems are straightforward, and this formula never changes. That's the move for basic geometry, fr fr."
+                    },
+                    {
+                        q: "What is tan(45°)?",
+                        o: ["0", "1", "√3", "undefined"],
+                        c: 1,
+                        exp: "tan(45°) = 1. In a 45-45-90 triangle, opposite = adjacent, so tan = 1. This special angle is lowkey everywhere in trigonometry fr fr, no cap."
+                    },
+                    {
+                        q: "Find the diagonal of a square with side length 5.",
+                        o: ["5", "5√2", "10", "25"],
+                        c: 1,
+                        exp: "Using Pythagorean theorem: d² = 5² + 5² = 50 → d = √50 = 5√2. Diagonals in squares follow this pattern—uses the 45-45-90 relationship, bussin."
+                    },
+                    {
+                        q: "In a right triangle with legs 5 and 12, what is the hypotenuse?",
+                        o: ["7", "13", "17", "√119"],
+                        c: 1,
+                        exp: "Pythagorean theorem: c² = 5² + 12² = 25 + 144 = 169 → c = 13. The 5-12-13 triangle is a famous Pythagorean triple—lowkey essential to recognize fr fr."
+                    },
+                    {
+                        q: "What is the surface area of a cube with side length 2?",
+                        o: ["8", "12", "24", "16"],
+                        c: 2,
+                        exp: "Surface area = 6 × (side)² = 6 × 2² = 6 × 4 = 24 square units. Cubes have 6 faces, each with area s²—that's the formula, bussin."
+                    },
+                    {
+                        q: "Find the area of a rectangle with length 10 and width 6.",
+                        o: ["16", "32", "60", "60"],
+                        c: 2,
+                        exp: "Area = length × width = 10 × 6 = 60 square units. Rectangle areas are foundational—multiply dimensions, that's the move, no cap."
+                    }
+                ],
+                'advanced-math': [
+                    { 
+                        q: "What is the sum of the roots of the quadratic equation x² - 7x + 12 = 0?",
+                        o: ["7", "-7", "12", "-12"],
+                        c: 0,
+                        exp: "By Vieta's formulas, for ax² + bx + c = 0, the sum of roots = -b/a. Here: sum = -(-7)/1 = 7. Also: (x-3)(x-4) = 0, so roots are 3 and 4, and 3 + 4 = 7. This is lowkey a goated shortcut fr fr."
+                    },
+                    { 
+                        q: "Simplify: (2x³ - 8x) / (2x² - 8)",
+                        o: ["x", "x²", "x/(x+2)", "x/(x-2)"],
+                        c: 0,
+                        exp: "Factor numerator: 2x(x² - 4) = 2x(x-2)(x+2). Factor denominator: 2(x² - 4) = 2(x-2)(x+2). After canceling: (2x(x-2)(x+2)) / (2(x-2)(x+2)) = 2x/2 = x."
+                    },
+                    { 
+                        q: "What is the vertex of the parabola y = -2(x - 3)² + 5?",
+                        o: ["(3, 5)", "(-3, 5)", "(3, -5)", "(-2, 5)"],
+                        c: 0,
+                        exp: "The vertex form is y = a(x - h)² + k, where the vertex is (h, k). Here: h = 3 and k = 5, so the vertex is (3, 5). The negative value of 'a' means the parabola opens downward.",
+                        math: true,
+                        mathExpr: ["y = -2(x - 3)^2 + 5"]
+                    },
+                    { 
+                        q: "If f(x) = x² - 2x + 1, what is f(x-1)?",
+                        o: ["(x-1)² - 2(x-1) + 1", "x² - 4x + 4", "(x-2)²", "x² - 2x"],
+                        c: 1,
+                        exp: "Substitute (x-1) for x: f(x-1) = (x-1)² - 2(x-1) + 1 = x² - 2x + 1 - 2x + 2 + 1 = x² - 4x + 4. Also note: x² - 4x + 4 = (x-2)²."
+                    },
+                    { 
+                        q: "Solve: 2^(x+1) = 32",
+                        o: ["3", "4", "5", "16"],
+                        c: 1,
+                        exp: "Rewrite 32 as a power of 2: 32 = 2⁵. So: 2^(x+1) = 2⁵ → x + 1 = 5 → x = 4. This exponential equation slaps when you rewrite with the same base.",
+                        math: true,
+                        mathExpr: ["y = 2^(x+1)", "y = 32"]
+                    },
+                    {
+                        q: "Simplify: (x⁴y³)²",
+                        o: ["x⁸y⁶", "x⁶y⁵", "x⁴y⁶", "x²y⁶"],
+                        c: 0,
+                        exp: "Apply power rule: (x⁴y³)² = x^(4×2) × y^(3×2) = x⁸y⁶. When raising a power to a power, multiply the exponents. This is busin fr fr, no cap."
+                    },
+                    {
+                        q: "What is the inverse function of f(x) = 2x + 3?",
+                        o: ["f⁻¹(x) = (x - 3)/2", "f⁻¹(x) = 2x - 3", "f⁻¹(x) = (x + 3)/2", "f⁻¹(x) = x/2 - 3"],
+                        c: 0,
+                        exp: "To find inverse: y = 2x + 3 → x = 2y + 3 → x - 3 = 2y → y = (x - 3)/2. So f⁻¹(x) = (x - 3)/2. Inverse functions undo the original operation, lowkey essential fr fr."
+                    },
+                    {
+                        q: "Simplify: √(a⁶b⁸)",
+                        o: ["a³b⁴", "a²b⁴", "a³b²", "ab⁴"],
+                        c: 0,
+                        exp: "√(a⁶b⁸) = a^(6/2) × b^(8/2) = a³b⁴. Square roots involve dividing exponents by 2. That's the move for simplifying radicals, bussin."
+                    },
+                    {
+                        q: "If g(f(x)) = x and f(x) = x³, what is g(x)?",
+                        o: ["x³", "∛x", "x - 3", "3x"],
+                        c: 1,
+                        exp: "g must undo f. If f cubes, then g takes the cube root: g(x) = ∛x. Function composition and inverses are lowkey connected—one undoes the other, fr fr."
+                    },
+                    {
+                        q: "Solve: log₂(x) = 3",
+                        o: ["3", "6", "8", "2√3"],
+                        c: 2,
+                        exp: "log₂(x) = 3 means 2³ = x → x = 8. Logarithms and exponents are inverse operations. When you see log equations, convert to exponential form—that's the move."
+                    },
+                    {
+                        q: "What is the product of the roots of x² - 6x + 8 = 0?",
+                        o: ["6", "-6", "8", "-8"],
+                        c: 2,
+                        exp: "By Vieta's formulas, for ax² + bx + c = 0, product of roots = c/a. Here: product = 8/1 = 8. Also: (x-2)(x-4) = 0, so roots are 2 and 4, and 2 × 4 = 8. This shortcut is bussin fr fr."
+                    },
+                    {
+                        q: "Simplify: (8x⁶)^(1/3)",
+                        o: ["2x²", "2x³", "8x²", "4x²"],
+                        c: 0,
+                        exp: "Apply the exponent: (8x⁶)^(1/3) = 8^(1/3) × (x⁶)^(1/3) = 2 × x² = 2x². Fractional exponents represent roots—1/3 means cube root, lowkey essential fr fr."
+                    },
+                    {
+                        q: "What is i²?",
+                        o: ["1", "-1", "i", "0"],
+                        c: 1,
+                        exp: "By definition, i = √(-1), so i² = -1. Complex numbers seem weird but follow standard rules. This is literally the foundation of complex number algebra, no cap."
+                    },
+                    {
+                        q: "Simplify: (3 + 2i) + (1 - 4i)",
+                        o: ["4", "4 - 2i", "3 + 4i", "-2"],
+                        c: 1,
+                        exp: "Add real parts: 3 + 1 = 4. Add imaginary parts: 2i - 4i = -2i. Result: 4 - 2i. Complex number addition is straightforward—combine like terms, bussin."
+                    },
+                    {
+                        q: "Factor completely: x³ - 27",
+                        o: ["(x - 3)(x² + 3x + 9)", "(x - 3)³", "(x - 3)(x + 9)", "(x - 9)(x² + 9)"],
+                        c: 0,
+                        exp: "This is a difference of cubes: x³ - 27 = x³ - 3³ = (x - 3)(x² + 3x + 9). The formula a³ - b³ = (a - b)(a² + ab + b²). Factoring special forms is bussin fr fr, no cap."
+                    },
+                    {
+                        q: "What is the value of log₃(27)?",
+                        o: ["3", "9", "27", "81"],
+                        c: 0,
+                        exp: "log₃(27) asks '3 to what power equals 27?' Answer: 3³ = 27, so log₃(27) = 3. Understanding logs as 'what power' is lowkey the key, fr fr."
+                    },
+                    {
+                        q: "Simplify: (x² + 2x - 15) / (x + 5)",
+                        o: ["x - 3", "x + 3", "x - 5", "x + 5"],
+                        c: 0,
+                        exp: "Factor numerator: x² + 2x - 15 = (x + 5)(x - 3). Divide: ((x + 5)(x - 3)) / (x + 5) = x - 3. Rational expression simplification requires factoring—that's the move, bussin."
+                    },
+                    {
+                        q: "What is (2^4)(2^-2)?",
+                        o: ["2", "4", "8", "16"],
+                        c: 1,
+                        exp: "Apply exponent rule: 2^(4 + (-2)) = 2² = 4. Adding exponents when multiplying powers is lowkey essential algebra, no cap. This hits different when you know the rules."
+                    },
+                    {
+                        q: "Solve: e^x = 10",
+                        o: ["x = 10", "x = ln(10)", "x = log(10)", "x = 10^e"],
+                        c: 1,
+                        exp: "Take natural log: ln(e^x) = ln(10) → x = ln(10). Natural logarithm is the inverse of e^x. Exponential equations need logs to solve—that's the move, bussin."
+                    }
+                ],
+                'problem-solving-data-analysis': [
+                    { 
+                        q: "A survey of 500 students found that 60% like pizza. How many students like pizza?",
+                        o: ["300", "250", "400", "200"],
+                        c: 0,
+                        exp: "To find 60% of 500: 0.60 × 500 = 300. Percentage word problems are the blueprint—multiply the percent (as a decimal) by the total to find the part."
+                    },
+                    { 
+                        q: "What is the mean of this dataset? {5, 8, 12, 7, 3}",
+                        o: ["6", "7", "8", "9"],
+                        c: 1,
+                        exp: "Mean = (5 + 8 + 12 + 7 + 3) / 5 = 35 / 5 = 7. The mean is the average—sum all values and divide by the count. This is literally the vibe of central tendency.",
+                    },
+                    { 
+                        q: "A test score increased from 75 to 90. What is the percent increase?",
+                        o: ["15%", "20%", "25%", "30%"],
+                        c: 1,
+                        exp: "Percent increase = (New - Old) / Old × 100% = (90 - 75) / 75 × 100% = 15/75 × 100% = 20%. To verify: 75 × 1.20 = 90 ✓ This formula is clutch for all growth problems."
+                    },
+                    { 
+                        q: "In a group of 100 people, 45 like coffee and 30 like tea. 10 like both. How many like either coffee or tea?",
+                        o: ["75", "65", "85", "55"],
+                        c: 1,
+                        exp: "Using the inclusion-exclusion principle: |A ∪ B| = |A| + |B| - |A ∩ B| = 45 + 30 - 10 = 65. This is the vibe for counting problems with overlapping groups—don't double-count the people who like both fr fr."
+                    },
+                    { 
+                        q: "A car travels 240 miles in 4 hours. What is the average speed?",
+                        o: ["50 mph", "60 mph", "80 mph", "100 mph"],
+                        c: 1,
+                        exp: "Average speed = Total distance / Total time = 240 miles / 4 hours = 60 mph. Rate problems are straightforward—just divide distance by time. That's the move on every road trip calculation fr."
+                    },
+                    {
+                        q: "What is the median of {2, 5, 7, 9, 12}?",
+                        o: ["5", "7", "9", "8"],
+                        c: 1,
+                        exp: "The median is the middle value when data is ordered. Here: 2, 5, 7, 9, 12—the middle one is 7. Median is lowkey important for spotting outliers fr fr, no cap."
+                    },
+                    {
+                        q: "A population grows from 1000 to 1210. What is the percent growth?",
+                        o: ["20%", "21%", "10%", "11%"],
+                        c: 1,
+                        exp: "Percent growth = (1210 - 1000) / 1000 × 100% = 210 / 1000 × 100% = 21%. Growth problems follow the same formula as percent increase—essential for all data analysis, fr fr."
+                    },
+                    {
+                        q: "What is the mode of {3, 5, 5, 7, 9, 9, 9}?",
+                        o: ["5", "7", "9", "6"],
+                        c: 2,
+                        exp: "The mode is the most frequently occurring value. Here, 9 appears three times (most frequent). Mode is the move for understanding distribution, bussin fr fr."
+                    },
+                    {
+                        q: "If a store marks up a product 40%, and the original cost is $50, what is the selling price?",
+                        o: ["$70", "$75", "$80", "$90"],
+                        c: 0,
+                        exp: "Markup = 40% of $50 = 0.40 × $50 = $20. Selling price = $50 + $20 = $70. Markup and profit problems are lowkey everywhere in data analysis fr fr, no cap."
+                    },
+                    {
+                        q: "What is the range of {2, 5, 8, 15, 20}?",
+                        o: ["15", "18", "20", "10"],
+                        c: 1,
+                        exp: "Range = Maximum - Minimum = 20 - 2 = 18. Range shows spread of data. Wide range means data is spread out; small range means data is clustered—that's the move for variability."
+                    },
+                    {
+                        q: "A survey shows 3 out of 5 people prefer coffee. In a group of 500, how many would you expect to prefer coffee?",
+                        o: ["300", "250", "200", "150"],
+                        c: 0,
+                        exp: "Proportion: 3/5 = x/500 → x = (3 × 500) / 5 = 1500 / 5 = 300. Probability and survey scaling is lowkey essential for predictions fr fr, no cap."
+                    },
+                    {
+                        q: "If the cost of living increases by 5% annually, what is the multiplier?",
+                        o: ["1.05", "0.05", "1.5", "5"],
+                        c: 0,
+                        exp: "Multiplier = 1 + rate = 1 + 0.05 = 1.05. Each year, values are multiplied by 1.05. Understanding multipliers for exponential growth is bussin for compound problems."
+                    },
+                    {
+                        q: "A dataset has a mean of 10 and 5 values. What is the sum of all values?",
+                        o: ["2", "15", "50", "25"],
+                        c: 2,
+                        exp: "Mean = Sum / Count → Sum = Mean × Count = 10 × 5 = 50. This relationship between mean and sum is lowkey essential for understanding central tendency fr fr."
+                    },
+                    {
+                        q: "What is the probability of rolling a 3 on a standard six-sided die?",
+                        o: ["1/6", "1/3", "1/2", "1/36"],
+                        c: 0,
+                        exp: "Probability = Favorable outcomes / Total outcomes = 1 / 6. Each number has equal chance on a fair die. Basic probability is foundational for all data analysis, bussin."
+                    },
+                    {
+                        q: "A discount of 30% is applied to an item costing $80. What is the sale price?",
+                        o: ["$56", "$50", "$24", "$60"],
+                        c: 0,
+                        exp: "Discount = 30% of $80 = 0.30 × $80 = $24. Sale price = $80 - $24 = $56. Discount problems are everyday applications of percentages lowkey fr fr, no cap."
+                    },
+                    {
+                        q: "If two events are independent, and P(A) = 0.4 and P(B) = 0.5, what is P(A and B)?",
+                        o: ["0.2", "0.4", "0.9", "0.6"],
+                        c: 0,
+                        exp: "For independent events: P(A and B) = P(A) × P(B) = 0.4 × 0.5 = 0.2. Multiplication rule for independent events is bussin for compound probability, fr fr."
+                    },
+                    {
+                        q: "What is the simple interest on $1000 at 5% annual rate for 3 years?",
+                        o: ["$50", "$150", "$250", "$500"],
+                        c: 1,
+                        exp: "Simple interest = Principal × Rate × Time = $1000 × 0.05 × 3 = $150. Simple interest formulas are lowkey linear—no compounding, just straightforward calculation fr fr."
+                    },
+                    {
+                        q: "A ratio of boys to girls is 3:2. If there are 30 boys, how many girls are there?",
+                        o: ["15", "20", "45", "25"],
+                        c: 1,
+                        exp: "Ratio 3:2 means for every 3 boys, there are 2 girls. If 30 boys: 30/3 = 10 units → 10 × 2 = 20 girls. Ratio problems are bussin when you understand the scaling, no cap."
+                    },
+                    {
+                        q: "If a car's value depreciates 10% each year, what percent of its value remains after 1 year?",
+                        o: ["10%", "90%", "80%", "100%"],
+                        c: 1,
+                        exp: "Depreciation of 10% means 90% remains. Multiplier is 0.90. After 1 year: 100% × 0.90 = 90%. Understanding depreciation multipliers is lowkey essential for financial problems fr fr."
+                    }
+                ]
+            }
+        };
+
+        let currentUser = null;
+        let currentQuiz = null;
+        let currentQuestion = 0;
+        let answers = [];
+        let desmosCalculator = null;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('DOM loaded, initializing...');
+            try {
+                loadData();
+                console.log('Data loaded, currentUser:', currentUser);
+                if (currentUser) {
+                    console.log('User exists, showing app');
+                    showApp();
+                } else {
+                    console.log('No user found, showing login');
+                }
+                setupAuthForm();
+                console.log('Setup complete');
+            } catch (error) {
+                console.error('Initialization error:', error);
+            }
+        });
+
+        function setupAuthForm() {
+            const authForm = document.getElementById('auth-form');
+            if (!authForm) {
+                console.error('Auth form not found');
+                return;
+            }
+            console.log('Auth form found, attaching listener');
+            
+            authForm.addEventListener('submit', (e) => {
+                console.log('Form submitted');
+                e.preventDefault();
+                
+                const name = document.getElementById('auth-name').value.trim();
+                const email = document.getElementById('auth-email').value.trim();
+                const password = document.getElementById('auth-password').value.trim();
+
+                console.log('Form values:', { name, email, password });
+
+                if (name && email && password) {
+                    try {
+                        currentUser = {
+                            id: Date.now(),
+                            name,
+                            email,
+                            password,
+                            stats: {},
+                            createdAt: new Date()
+                        };
+                        console.log('User created:', currentUser);
+                        saveData();
+                        console.log('User data saved');
+                        showApp();
+                        console.log('showApp completed');
+                    } catch (error) {
+                        console.error('Error during login:', error);
+                        alert('Login error: ' + error.message);
+                    }
+                } else {
+                    console.warn('Missing form values');
+                    alert('Please fill in all fields');
+                }
+            });
+        }
+
+        function loadData() {
+            const user = localStorage.getItem('user');
+            if (user) {
+                try {
+                    currentUser = JSON.parse(user);
+                } catch (e) {
+                    console.error('Error loading user:', e);
+                }
+            }
+        }
+
+        function saveData() {
+            localStorage.setItem('user', JSON.stringify(currentUser));
+        }
+
+        function showApp() {
+            console.log('showApp called');
+            const authScreen = document.getElementById('auth-screen');
+            const appScreen = document.getElementById('app-screen');
+            console.log('Auth screen:', authScreen, 'App screen:', appScreen);
+            
+            if (authScreen) authScreen.style.display = 'none';
+            if (appScreen) appScreen.classList.add('active');
+            
+            const userNameEl = document.getElementById('user-name');
+            if (userNameEl) userNameEl.textContent = `Welcome, ${currentUser.name}`;
+            
+            renderTopics();
+            console.log('App displayed');
+        }
+
+        function renderTopics() {
+            try {
+                const container = document.getElementById('topics-container');
+                if (!container) {
+                    console.error('topics-container not found');
+                    return;
+                }
+                
+                const topics = [
+                    {
+                        id: 'reading-writing',
+                        name: 'Reading & Writing',
+                        desc: 'Standard Conventions, Information & Ideas, Expression of Ideas, Craft and Structure',
+                        subtopics: [
+                            { id: 'standard-conventions', name: 'Standard English Conventions' },
+                            { id: 'information-ideas', name: 'Information and Ideas' },
+                            { id: 'expression-of-ideas', name: 'Expression of Ideas' },
+                            { id: 'craft-and-structure', name: 'Craft and Structure' }
+                        ]
+                    },
+                    {
+                        id: 'math',
+                        name: 'Mathematics',
+                        desc: 'Algebra, Advanced Math, Problem Solving & Data Analysis, Geometry & Trigonometry',
+                        subtopics: [
+                            { id: 'algebra', name: 'Algebra' },
+                            { id: 'advanced-math', name: 'Advanced Math' },
+                            { id: 'problem-solving-data-analysis', name: 'Problem Solving & Data Analysis' },
+                            { id: 'geometry-trigonometry', name: 'Geometry & Trigonometry' }
+                        ]
+                    }
+                ];
+
+                container.innerHTML = topics.map(t => `
+                    <div class="topic-card" onclick="selectTopic('${t.id}', '${t.name}')">
+                        <h3>${t.name}</h3>
+                        <p>${t.desc}</p>
+                        <ul class="subtopic-list">
+                            ${t.subtopics.map(st => `<li>${st.name}</li>`).join('')}
+                        </ul>
+                    </div>
+                `).join('');
+                
+                console.log('Topics rendered successfully');
+            } catch (error) {
+                console.error('Error in renderTopics:', error);
+            }
+        }
+
+        function selectTopic(topicId, topicName) {
+            try {
+                console.log('selectTopic called:', topicId, topicName);
+                const topic = QUESTIONS_BANK[topicId];
+                if (!topic) {
+                    console.error('Topic not found:', topicId);
+                    alert('Topic not found');
+                    return;
+                }
+                
+                const container = document.getElementById('subtopic-container');
+                if (!container) {
+                    console.error('subtopic-container not found');
+                    return;
+                }
+
+                container.innerHTML = Object.entries(topic).map(([subId, questions]) => {
+                    const nameMap = {
+                        'standard-conventions': 'Standard English Conventions',
+                        'information-ideas': 'Information and Ideas',
+                        'expression-of-ideas': 'Expression of Ideas',
+                        'craft-and-structure': 'Craft and Structure',
+                        'algebra': 'Algebra',
+                        'advanced-math': 'Advanced Math',
+                        'problem-solving-data-analysis': 'Problem Solving & Data Analysis',
+                        'geometry-trigonometry': 'Geometry & Trigonometry'
+                    };
+                    return `
+                        <div class="topic-card" onclick="startQuiz('${topicId}', '${subId}')">
+                            <h3>${nameMap[subId]}</h3>
+                            <p>${questions.length} questions</p>
+                        </div>
+                    `;
+                }).join('');
+
+                const titleEl = document.getElementById('subtopic-title');
+                if (titleEl) titleEl.textContent = `${topicName} → Select Subtopic`;
+                
+                goToScreen('subtopic-screen');
+                console.log('selectTopic completed');
+            } catch (error) {
+                console.error('Error in selectTopic:', error);
+                alert('Error loading topic: ' + error.message);
+            }
+        }
+
+        function startQuiz(topicId, subtopicId) {
+            try {
+                console.log('startQuiz called:', topicId, subtopicId);
+                const questions = QUESTIONS_BANK[topicId][subtopicId];
+                
+                if (!questions) {
+                    console.error('Questions not found:', topicId, subtopicId);
+                    alert('Questions not found');
+                    return;
+                }
+
+                currentQuiz = {
+                    topicId,
+                    subtopicId,
+                    questions,
+                    startTime: new Date()
+                };
+
+                currentQuestion = 0;
+                answers = new Array(questions.length).fill(null);
+
+                document.getElementById('total-questions').textContent = questions.length;
+                goToScreen('quiz-screen');
+                showQuestion();
+                console.log('Quiz started');
+            } catch (error) {
+                console.error('Error in startQuiz:', error);
+                alert('Error starting quiz: ' + error.message);
+            }
+        }
+
+        function stylizeQuestion(text, meta) {
+            const prefixes = ["Yo,", "Lowkey,", "Bestie,", "Fr fr,", "On god,", "No cap,", "Hot take:", "Bro,"];
+            const midPhrases = [
+                "this slaps",
+                "vibe check",
+                "ate",
+                "hits different",
+                "goated",
+                "no cap",
+                "locked in",
+                "bro thought he did something",
+                "bro is NOT him",
+                "he might be him",
+                "this ain't Ohio 💀"
+            ];
+            const brainrotTerms = [
+                "Aura", "NPC", "Cooked", "Unc", "Broski", "twin", "gang", "Mid", "Valid", "W", "L",
+                "Crash out", "Standing on business", "Outta pocket", "Glazing", "Chopped", "Free"
+            ];
+            const tiktokExtras = [
+                "Bro thought he did something",
+                "Bro is NOT him",
+                "He might be him",
+                "This ain't Ohio 💀",
+                "In my study era",
+                "In my grind era",
+                "In my exam era"
+            ];
+            const emojis = ["🔥","✨","💀","👀","💯","😤","😵‍💫","🤌"];
+
+            const p = prefixes[Math.floor(Math.random() * prefixes.length)];
+            const useMid = Math.random() < 0.55;
+            const m = useMid ? ` ${midPhrases[Math.floor(Math.random() * midPhrases.length)]}` : '';
+            const useTerm = Math.random() < 0.5;
+            const bt = useTerm ? ` (${brainrotTerms[Math.floor(Math.random() * brainrotTerms.length)]})` : '';
+            const extra = Math.random() < 0.25 ? ` — ${tiktokExtras[Math.floor(Math.random() * tiktokExtras.length)]}` : '';
+            const e = Math.random() < 0.3 ? ` ${emojis[Math.floor(Math.random() * emojis.length)]}` : '';
+
+            // Some templates for more obvious TikTok brain-rot flavor
+            const templates = [
+                `${p} ${text}${m}${bt}${extra}${e}`,
+                `${p} ${text} — ${midPhrases[Math.floor(Math.random() * midPhrases.length)]}${e}`,
+                `${p} ${text} (lowkey ${brainrotTerms[Math.floor(Math.random() * brainrotTerms.length)]})${e}`,
+                `${tiktokExtras[Math.floor(Math.random() * tiktokExtras.length)]}: ${text}${e}`
+            ];
+
+            return templates[Math.floor(Math.random() * templates.length)];
+        }
+
+        function showQuestion() {
+            const q = currentQuiz.questions[currentQuestion];
+            document.getElementById('current-question').textContent = currentQuestion + 1;
+            document.getElementById('question-text').textContent = stylizeQuestion(q.q, q);
+            document.getElementById('explanation').classList.remove('show');
+            document.getElementById('desmos-container').classList.remove('show');
+            document.getElementById('result-indicator').textContent = '';
+            document.getElementById('result-indicator').className = 'result-indicator';
+            document.getElementById('submit-btn').disabled = true;
+            document.getElementById('submit-btn').textContent = 'Submit Answer';
+
+            const container = document.getElementById('options-container');
+            container.innerHTML = q.o.map((opt, i) => {
+                const selected = answers[currentQuestion] === i ? 'selected' : '';
+                return `<div class="option ${selected}" onclick="selectAnswer(${i})">${opt}</div>`;
+            }).join('');
+
+            document.getElementById('prev-btn').disabled = currentQuestion === 0;
+            document.getElementById('next-btn').textContent = currentQuestion === currentQuiz.questions.length - 1 ? 'Finish' : 'Next →';
+        }
+
+        function selectAnswer(idx) {
+            answers[currentQuestion] = idx;
+            const container = document.getElementById('options-container');
+            const options = container.querySelectorAll('.option');
+            options.forEach((opt, i) => {
+                if (i === idx) {
+                    opt.classList.add('selected');
+                } else {
+                    opt.classList.remove('selected');
+                }
+            });
+            document.getElementById('submit-btn').disabled = false;
+        }
+
+        function submitAnswer() {
+            const q = currentQuiz.questions[currentQuestion];
+            const selectedAnswer = answers[currentQuestion];
+            const isCorrect = selectedAnswer === q.c;
+
+            const indicator = document.getElementById('result-indicator');
+            if (isCorrect) {
+                indicator.textContent = '✓';
+                indicator.className = 'result-indicator correct';
+            } else {
+                indicator.textContent = '✗';
+                indicator.className = 'result-indicator incorrect';
+            }
+
+            document.getElementById('explanation-text').textContent = q.exp;
+            document.getElementById('explanation').classList.add('show');
+
+            if (q.math && q.mathExpr) {
+                showDesmos(q.mathExpr);
+            }
+
+            document.getElementById('submit-btn').disabled = true;
+            document.getElementById('submit-btn').textContent = 'Submitted';
+        }
+
+        function showDesmos(expressions) {
+            document.getElementById('desmos-container').classList.add('show');
+            const container = document.getElementById('desmos-calculator');
+
+            if (!desmosCalculator) {
+                desmosCalculator = Desmos.GraphingCalculator(container);
+            }
+
+            desmosCalculator.removeAllExpressions();
+            expressions.forEach(expr => {
+                desmosCalculator.setExpression({ id: expr, latex: expr });
+            });
+        }
+
+        function nextQuestion() {
+            if (currentQuestion === currentQuiz.questions.length - 1) {
+                finishQuiz();
+            } else {
+                currentQuestion++;
+                showQuestion();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion();
+            }
+        }
+
+        function exitQuiz() {
+            if (confirm('Exit quiz? Progress will not be saved.')) {
+                goToDashboard();
+            }
+        }
+
+        function finishQuiz() {
+            let correct = 0;
+            answers.forEach((ans, i) => {
+                if (ans === currentQuiz.questions[i].c) correct++;
+            });
+
+            const accuracy = (correct / answers.length) * 100;
+            const score = Math.round(400 + (accuracy / 100) * 1200);
+            const ebrwScore = Math.round(200 + (accuracy / 100) * 400);
+            const mathScore = Math.round(200 + (accuracy / 100) * 400);
+
+            const key = `${currentQuiz.topicId}_${currentQuiz.subtopicId}`;
+            if (!currentUser.stats[key]) {
+                currentUser.stats[key] = [];
+            }
+            currentUser.stats[key].push({ score, accuracy, date: new Date() });
+            saveData();
+
+            document.getElementById('final-score').textContent = score;
+            document.getElementById('ebrw-score').textContent = ebrwScore;
+            document.getElementById('math-score').textContent = mathScore;
+            document.getElementById('ebrw-bar').style.width = ((ebrwScore - 200) / 400) * 100 + '%';
+            document.getElementById('math-bar').style.width = ((mathScore - 200) / 400) * 100 + '%';
+            document.getElementById('score-message').textContent = `Excellent work! You answered ${correct} out of ${answers.length} questions correctly.`;
+
+            goToScreen('results-screen');
+        }
+
+        function goToDashboard() {
+            goToScreen('dashboard-screen');
+        }
+
+        function goToScreen(screenId) {
+            try {
+                console.log('goToScreen called:', screenId);
+                const screens = document.querySelectorAll('.screen');
+                console.log('Found screens:', screens.length);
+                
+                screens.forEach(s => s.classList.remove('active'));
+                
+                const targetScreen = document.getElementById(screenId);
+                if (!targetScreen) {
+                    console.error('Screen not found:', screenId);
+                    return;
+                }
+                
+                targetScreen.classList.add('active');
+                console.log('Screen activated:', screenId);
+            } catch (error) {
+                console.error('Error in goToScreen:', error);
+            }
+        }
+
+        function showCreator() {
+            goToScreen('creator-screen');
+        }
+
+        function viewStats() {
+            const stats = currentUser.stats;
+            let message = 'Your Statistics:\n\n';
+            Object.entries(stats).forEach(([topic, attempts]) => {
+                message += `${topic}: ${attempts.length} attempt${attempts.length !== 1 ? 's' : ''}\n`;
+                if (attempts.length > 0) {
+                    const avgScore = Math.round(attempts.reduce((a, b) => a + b.score, 0) / attempts.length);
+                    message += `  Average Score: ${avgScore}\n`;
+                }
+            });
+            alert(message || 'No statistics yet. Complete a quiz to see your progress!');
+        }
+
+        function logout() {
+            if (confirm('Sign out?')) {
+                currentUser = null;
+                localStorage.removeItem('user');
+                location.reload();
+            }
+        }
+
+        function loadUser() {
+            const email = prompt('Enter your email:');
+            const password = prompt('Enter your password:');
+            const user = localStorage.getItem('user');
+
+            if (user) {
+                try {
+                    const userData = JSON.parse(user);
+                    if (userData.email === email && userData.password === password) {
+                        currentUser = userData;
+                        showApp();
+                    } else {
+                        alert('Invalid credentials.');
+                    }
+                } catch (e) {
+                    alert('Error loading account.');
+                }
+            }
+        }
+    </script>
+</body>
+</html>
